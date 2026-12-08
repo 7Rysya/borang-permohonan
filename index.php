@@ -50,6 +50,15 @@ unset($_SESSION['errors'], $_SESSION['old']);
                                 <?php endif; ?>
                         </div>
 
+                         <!--No. Bilik-->
+                        <div class="mb-3">
+                            <label class="form-label">No Bilik: <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="no_bilik" value="<?= htmlspecialchars($old['no_bilik'] ?? '') ?>">
+                            <?php if (isset ($errors['no_bilik'])): ?>>
+                                <div class="text-danger small mt-1"><?= $errors['no_bilik'] ?></div>
+                                <?php endif; ?>
+                        </div> 
+
                         <!--Sebab-->
                         <div class="mb-3">
                             <label class="form-label">Sebab Pulang Lewat: <span class="text-danger">*</span></label>
