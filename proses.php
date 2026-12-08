@@ -15,8 +15,11 @@ $errors = [];
 
 if ($nama_penuh === '') {
     $errors['nama_penuh'] = "Sila isi nama penuh";
+
 } elseif (strlen($no_matrik) !== 12) {
     $errors['no_matrik'] = "Nombor matrik mestilah 12 digit";
+} elseif (strlen($no_bilik) !== 7){
+    $errors['no_bilik'] = "Nombor bilik mestilah lengkap (Contoh: B4-2-22)";
 }
 if ($sebab === '') {
     $errors['sebab'] = "Sila nyatakan sebab permohonan";
