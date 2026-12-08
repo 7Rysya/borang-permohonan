@@ -1,3 +1,10 @@
+<?php
+session_start();
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['errors'], $_SESSION['old']);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,11 +30,34 @@
                 <div class="card-body p-4">
                     <h4 class="card-title mb-4 text-center">Borang Permohonan Pulang Lewat Ke Kamsis</h4>
 
-                    <form action="proses.php" method="POST">
+                    <form action="proses.php" method="POST" novalidate>
+
+                    <!--Nama-->
                         <div class="mb-3">
-                            <label class="form-label">Nama Penuh <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="nama_penuh" required>
+                            <label class="form-label">Nama Penuh: <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="nama_penuh" value="<?= htmlspecialchars($old['nama_penuh'] ?? '') ?>">
+                            <?php if (isset ($errors['nama_penuh'])): ?>>
+                                <div class="text-danger small mt-1"><?= $errors['nama_penuh'] ?></div>
+                                <?php endif; ?>
                         </div>
+
+                        <!--No Matrik-->
+                        <div class="mb-3">
+                            <label class="form-label">No Matrik <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="no_matrik" value="<?= htmlspecialchars($old['no_matrik'] ?? '') ?>">
+                            <?php if (isset ($errors['no_matrik'])): ?>>
+                                <div class="text-danger small mt-1"><?= $errors['no_matrik'] ?></div>
+                                <?php endif; ?>
+                        </div>
+
+                        <!--Sebab-->
+                        <div class="mb-3">
+                            <label class="form-label">Sebab Pulang Lewat: <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="sebab" value="<?= htmlspecialchars($old['sebab'] ?? '') ?>">
+                            <?php if (isset ($errors['sebab'])): ?>>
+                                <div class="text-danger small mt-1"><?= $errors['sebab'] ?></div>
+                                <?php endif; ?>
+                        </div> 
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary">Submit</button>
 </div>
