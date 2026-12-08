@@ -36,6 +36,11 @@ if (!empty($errors)) {
     exit;
 }
 
+
+// -- set session and cookies ---
 $_SESSION['permohonan'] = $formData;
+
+setcookie('permohonan', json_encode($formData), time() + 120, "/");
+
 header("Location: index.php");
 exit;

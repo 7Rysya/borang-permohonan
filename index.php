@@ -3,6 +3,33 @@ session_start();
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
 unset($_SESSION['errors'], $_SESSION['old']);
+
+$source = $_GET['source'] ?? 'default';
+
+$data = [
+    'nama_penuh' => '',
+    'no_matrik' => '',
+    'no_bilik' => '',
+    'sebab' => '',
+
+];
+
+if (!empty($old)) {
+    $data = $old; //use old data
+} elseif ($source === 'session') {
+    if (isset($_SESSION['permohonan'])) {
+        $data = $_SESSION['permohonan'];
+    }
+}elseif ($source ==='cookis') {
+    if (isset($_COOKIE['permohonan'])) {
+        $data = json_decode ($_COOKIE['permohonan'], true);
+    }
+} else {
+    // display data after submit
+    if (isset($_SESSION['permohonan'])) {
+        $data = $_SESSION['permohonan'];
+    }
+}
 ?>
 
 <!DOCTYPE html>
