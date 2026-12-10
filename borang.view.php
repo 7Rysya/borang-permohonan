@@ -33,37 +33,31 @@
                     <!--Nama-->
                         <div class="mb-3">
                             <label class="form-label">Nama Penuh: <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="nama_penuh" value="<?= htmlspecialchars($data['nama_penuh'] ?? '') ?>">
-                            <?php if (isset ($errors['nama_penuh'])): ?>
-                                <div class="text-danger small mt-1"><?= $errors['nama_penuh'] ?></div>
-                                <?php endif; ?>
+                            <input type="text" class="form-control" name="nama_penuh" value="<?= $nama_penuh ?>">
+                                <div class="text-danger small mt-1"><?= $error_nama ?></div>
                         </div>
 
                         <!--No Matrik-->
                         <div class="mb-3">
                             <label class="form-label">No Matrik <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="no_matrik" value="<?= htmlspecialchars($data['no_matrik'] ?? '') ?>">
-                            <?php if (isset ($errors['no_matrik'])): ?>
-                                <div class="text-danger small mt-1"><?= $errors['no_matrik'] ?></div>
+                            <input type="text" class="form-control" name="no_matrik" value="<?= $no_matrik ?>">
+                                <div class="text-danger small mt-1"><?= $error_matrik ?></div>
                                 <?php endif; ?>
                         </div>
 
                          <!--No. Bilik-->
                         <div class="mb-3">
                             <label class="form-label">No Bilik: <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="no_bilik" value="<?= htmlspecialchars($data['no_bilik'] ?? '') ?>">
-                            <?php if (isset ($errors['no_bilik'])): ?>
-                                <div class="text-danger small mt-1"><?= $errors['no_bilik'] ?></div>
+                            <input type="text" class="form-control" name="no_bilik" value="<?= $no_bilik ?>">
+                                <div class="text-danger small mt-1"><?= $error_bilik ?></div>
                                 <?php endif; ?>
                         </div> 
 
                         <!--Sebab-->
                         <div class="mb-3">
                             <label class="form-label">Sebab Pulang Lewat: <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="sebab" value="<?= htmlspecialchars($data['sebab'] ?? '') ?>">
-                            <?php if (isset ($errors['sebab'])): ?>
+                            <input type="text" class="form-control" name="sebab" value="<?= $sebab ?>">
                                 <div class="text-danger small mt-1"><?= $errors['sebab'] ?></div>
-                                <?php endif; ?>
                         </div> 
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary">Submit</button>
