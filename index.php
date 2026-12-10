@@ -38,9 +38,9 @@ if (!empty($old)) {
 }
 
 $nama_penuh = htmlspecialchars($data['nama_penuh'] ?? '');
-$no_matrik = htmlspecialchars($data['no_matrik'] ?? '') 
-$no_bilik = htmlspecialchars($data['no_bilik'] ?? '') 
-$sebab = htmlspecialchars($data['sebab'] ?? '') 
+$no_matrik = htmlspecialchars($data['no_matrik'] ?? '') ;
+$no_bilik = htmlspecialchars($data['no_bilik'] ?? '') ;
+$sebab = htmlspecialchars($data['sebab'] ?? ''); 
 
 $error_nama = $errors['nama_penuh'] ?? '';
 $error_matrik = $errors['no_matrik'] ?? '';
