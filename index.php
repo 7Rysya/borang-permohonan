@@ -49,5 +49,7 @@ $error_sebab = $errors['sebab'] ?? '';
 
 
 
+$success = htmlspecialchars($success);
+$success_class = $success === '' ? 'd-none' : '';
 
 require 'borang.view.php';
