@@ -28,7 +28,7 @@
 </div>
 <?php endif; ?>
 
-                    <form action="proses.php" method="POST" novalidate>
+                    <form action="proses.php" method="POST" novalidate autocomplete="off">
 
                     <!--Nama-->
                         <div class="mb-3">
